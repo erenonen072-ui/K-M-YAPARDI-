@@ -6,41 +6,35 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Bu işlem desteklenmiyor." });
+    return res.status(405).json({ error: "Bu yöntem desteklenmiyor." });
   }
 
   try {
     const { quizId, participantName, answers } = req.body || {};
 
-    if (
-      typeof quizId !== "string" ||
-      typeof participantName !== "string" ||
-      !participantName.trim() ||
-      participantName.trim().length > 60 ||
-      !Array.isArray(answers) ||
-      answers.length !== 10 ||
-      answers.some(
-        answer => !Number.isInteger(answer) || answer < 0 || answer > 3
-      )
-    ) {
-      return res.status(400).json({ error: "Cevap bilgileri geçersiz." });
+    if (!quizId || !participantName?.trim()) {
+      return res.status(400).json({ error: "Test ve isim gerekli." });
     }
 
-    const quizzes = await sql`
+    if (!Array.isArray(answers) || answers.length !== 10 ||
+        answers.some(a => !Number.isInteger(a) || a < 0 || a > 3)) {
+      return res.status(400).json({ error: "Cevaplar hatalı." });
+    }
+
+    const rows = await sql`
       SELECT answer_key
       FROM quizzes
-      WHERE id = ${quizId}::uuid
+      WHERE id = ${quizId}
       LIMIT 1
     `;
 
-    if (!quizzes.length) {
+    if (!rows.length) {
       return res.status(404).json({ error: "Test bulunamadı." });
     }
 
-    const correctAnswers = quizzes[0].answer_key;
+    const answerKey = rows[0].answer_key;
     const score = answers.reduce(
-      (total, answer, index) =>
-        total + (answer === correctAnswers[index] ? 1 : 0),
+      (total, answer, index) => total + (answer === answerKey[index] ? 1 : 0),
       0
     );
 
@@ -48,20 +42,12 @@ module.exports = async function handler(req, res) {
       INSERT INTO submissions
         (quiz_id, participant_name, answers, score)
       VALUES
-        (
-          ${quizId}::uuid,
-          ${participantName.trim()},
-          ${JSON.stringify(answers)}::jsonb,
-          ${score}
-        )
+        (${quizId}, ${participantName.trim()}, ${JSON.stringify(answers)}::jsonb, ${score})
     `;
 
-    return res.status(201).json({
-      message: "Cevapların kaydedildi!",
-      score
-    });
+    return res.status(201).json({ success: true, score });
   } catch (error) {
-    console.error("Cevap kaydetme hatası:", error);
+    console.error(error);
     return res.status(500).json({ error: "Cevaplar kaydedilemedi." });
   }
 };
