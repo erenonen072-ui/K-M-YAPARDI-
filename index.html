@@ -4,279 +4,848 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KİM YAPARDI? ☃️</title>
+<title>KİM YAPARDI? 🎄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--gold:#f5d58c;--cream:#fff5df;--red:#b92f35;--green:#09271f;--panel:#10382d}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;color:white;font-family:Poppins,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#205944,transparent 60%),linear-gradient(145deg,#041511,#0b2921,#061713)}
-header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #ffffff20;background:#061713aa;backdrop-filter:blur(12px)}
-.logo{font-weight:800;color:var(--gold);font-size:19px;letter-spacing:1px}
-.header-label{font-size:10px;letter-spacing:3px;color:var(--gold)}
-main{min-height:85vh;display:flex;align-items:center;justify-content:center;padding:55px 18px 85px}
-.screen{width:100%;display:flex;justify-content:center}
-.hidden{display:none!important}
-.hero{position:relative;width:100%;max-width:850px;text-align:center;animation:appear .7s ease}
-.tag{display:inline-block;padding:9px 20px;margin-bottom:22px;border:1px solid #f5d58c77;border-radius:50px;color:var(--gold);font-size:10px;letter-spacing:3px;background:#f5d58c0c}
-h1{font:800 clamp(55px,11vw,105px)/1.05 'Playfair Display',serif;color:var(--cream);text-shadow:0 0 35px #e5b54b55}
-h1 span{color:#e7bd69}
-.hero h2{font-size:clamp(16px,3vw,23px);margin-top:22px}
-.hero-description{max-width:500px;margin:15px auto 27px;color:#c5d8cd;font-size:14px;line-height:1.9}
-.primary-button{border:1px solid #ffe5a4;border-radius:14px;padding:15px 25px;background:linear-gradient(135deg,#bd343b,#841b2a);color:white;font:700 13px Poppins;cursor:pointer;box-shadow:0 9px 30px #b92f354d;transition:.2s}
-.primary-button:hover{transform:translateY(-3px);box-shadow:0 14px 35px #e9b95b55}
-.secondary-button{border:1px solid #f5d58c77;border-radius:12px;padding:13px 20px;background:#f5d58c12;color:var(--gold);font:600 12px Poppins;cursor:pointer}
-.features{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:32px;color:#f0dba9;font-size:12px}
-.winter-scene{position:relative}
-.snowman{position:absolute;z-index:1;font-size:clamp(100px,16vw,175px);line-height:1;filter:drop-shadow(0 15px 15px #0006);animation:float 4s ease-in-out infinite;pointer-events:none}
-.snowman-left{left:-145px;bottom:0}.snowman-right{right:-145px;bottom:0;animation-delay:1.5s}
-.tree{position:absolute;font-size:clamp(65px,9vw,100px);filter:drop-shadow(0 10px 12px #0006);animation:float 5s ease-in-out infinite;pointer-events:none}
-.tree-left{left:-65px;top:0}.tree-right{right:-65px;top:0;animation-delay:1s}
-.panel{width:100%;max-width:760px;padding:30px;border:1px solid #d8b76c66;border-radius:24px;background:linear-gradient(145deg,#10382df5,#09231ef5);box-shadow:0 25px 80px #0007;animation:appear .5s ease;position:relative}
-.panel:before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.back-button{display:block;background:none;border:0;color:var(--gold);cursor:pointer;font:500 13px Poppins;margin-bottom:22px}
-.panel-decoration,.take-decoration{text-align:center;font-size:65px;margin-bottom:10px}
-.page-title{text-align:center;font:800 clamp(34px,7vw,52px) 'Playfair Display',serif;color:var(--cream);margin-bottom:12px}
-.intro{text-align:center;color:#c5d8cd;font-size:13px;line-height:1.8;margin-bottom:25px}
-.step-indicator{text-align:center;color:var(--gold);font-size:11px;letter-spacing:2px;margin-bottom:20px}
-.field{margin:18px 0}
-.field label,.question-card label{display:block;color:var(--gold);font-size:12px;font-weight:600;margin-bottom:8px}
-input[type=text],input:not([type]){width:100%;padding:13px;color:white;background:#ffffff0d;border:1px solid #ffffff30;border-radius:10px;outline:none;font:13px Poppins}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5d58c18}
-input::placeholder{color:#91a69a}
-.questions-heading{font-size:18px;color:var(--cream);margin:28px 0 12px}
-.question-card{background:#ffffff09;border:1px solid #ffffff20;border-radius:16px;padding:19px;margin:15px 0}
-.question-heading{color:var(--gold);font-weight:800;font-size:13px;margin-bottom:15px}
-.question-card p{font-size:14px;color:var(--cream);line-height:1.7;margin-bottom:15px}
-.option-input{margin:11px 0}.option-input input{margin-top:6px}
-.correct-title{margin-top:18px;color:#d8e6d9;font-size:12px}
-.correct-options{display:flex;flex-wrap:wrap;gap:15px;margin-top:10px}
-.correct-options label{display:flex;align-items:center;gap:6px;color:#f5e9c8;font-size:12px;cursor:pointer}
-input[type=radio]{accent-color:#e7bd69;cursor:pointer}
-.answer-option{display:flex;align-items:center;gap:12px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:11px;padding:13px;margin:9px 0;color:#f5e9c8;font-size:13px;cursor:pointer;transition:.2s}
-.answer-option:hover,.answer-option:has(input:checked){border-color:var(--gold);background:#f5d58c18}
-.answer-option input{width:17px;height:17px;flex-shrink:0}
-.submit-button{width:100%;margin-top:24px}
-.share-box{margin-top:25px;padding:22px;border:1px solid #d8b76c66;border-radius:15px;background:#ffffff0c;text-align:center}
-.share-box h2{color:var(--gold);font-size:21px;margin-bottom:10px}
-.share-box p{font-size:13px;color:#d4e1d8;margin-bottom:13px}
-.share-row{display:flex;gap:8px}
-.copy-button{border:0;border-radius:9px;padding:0 17px;color:#14231b;background:var(--gold);font-weight:800;cursor:pointer}
-.copy-message{margin-top:10px;color:var(--gold)!important}
-.small-note{font-size:11px!important;color:#aebfb4!important;margin-top:13px}
-.success-icon,.error-decoration{text-align:center;font-size:75px;margin-bottom:15px}
-.message{text-align:center;color:#d9e8dc;line-height:1.8;font-size:14px}
-.score{text-align:center;font-size:34px;color:var(--gold);font-weight:800;margin:14px}
-.result-row{padding:16px;margin:12px 0;border:1px solid #ffffff20;border-radius:13px;background:#ffffff09}
-.result-row strong{color:var(--gold)}
-.result-row p{font-size:12px;color:#d4e1d8;margin-top:5px}
-#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
-.snowflake{position:absolute;top:-25px;color:white;opacity:.8;animation:snowfall linear infinite}
-footer{text-align:center;padding:22px;color:#9db0a5;font-size:11px;border-top:1px solid #ffffff15}
-button:disabled{opacity:.6;cursor:wait}
-@keyframes snowfall{to{transform:translateY(110vh) translateX(45px) rotate(360deg)}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
-@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.snowman-left{left:-65px}.snowman-right{right:-65px}.tree-left{left:-25px}.tree-right{right:-25px}}
-@media(max-width:600px){header{padding:17px 5%}.logo{font-size:14px}.header-label{font-size:8px;letter-spacing:1px}main{padding:40px 13px 60px}.hero-description{font-size:12px}.snowman{font-size:75px}.snowman-left{left:-12px;bottom:-75px}.snowman-right{right:-12px;bottom:-75px}.tree{font-size:40px}.tree-left{left:0;top:-45px}.tree-right{right:0;top:-45px}.panel{padding:22px 15px;border-radius:18px}.page-title{font-size:35px}.question-card{padding:15px}.share-row{flex-direction:column}.copy-button{padding:13px}.features{gap:12px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+:root {
+  --green:#478b70;
+  --dark:#315e50;
+  --mint:#dff3e8;
+  --pink:#f9dce2;
+  --blue:#dff1fa;
+  --cream:#fff9ec;
+  --gold:#e8b34f;
+  --text:#405e54;
+  --muted:#849b90;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Nunito,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 12%,#fce4e9 0,transparent 25%),
+    radial-gradient(circle at 90% 15%,#dff3fa 0,transparent 27%),
+    linear-gradient(135deg,#fffaf0,#edf8f1);
+}
+button,input {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+header {
+  position:relative;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px 7%;
+  background:#ffffffd9;
+  border-bottom:1px solid #e8eee8;
+  backdrop-filter:blur(12px);
+}
+.logo {font-weight:900;font-size:20px;color:var(--green)}
+.header-label {font-size:11px;letter-spacing:2px;color:#d59b4b;font-weight:900}
+main {min-height:82vh;padding:45px 16px 80px}
+.screen {width:100%;display:flex;justify-content:center}
+.hero {
+  position:relative;text-align:center;width:100%;max-width:850px;
+  padding:35px 15px 25px;
+  animation:appear .6s ease;
+}
+.tag {
+  display:inline-block;padding:9px 18px;margin-bottom:20px;
+  border-radius:40px;background:#fff0d6;color:#b88435;
+  font-size:11px;font-weight:900;letter-spacing:2px;
+}
+h1 {
+  font:800 clamp(55px,11vw,100px)/1.05 'Playfair Display',serif;
+  color:#477d68;
+  text-shadow:3px 5px 0 #ffffff;
+}
+h1 span {color:#e18d9b}
+.hero h2 {font-size:clamp(17px,3vw,23px);margin-top:20px}
+.hero-description {
+  max-width:490px;margin:13px auto 25px;
+  color:#82988d;font-size:14px;line-height:1.8;
+}
+.primary-button {
+  border:0;border-radius:15px;padding:15px 23px;
+  background:linear-gradient(135deg,#76b99a,#478b70);
+  color:white;font-weight:900;font-size:13px;
+  box-shadow:0 8px 20px #478b7030;
+  transition:.2s;
+}
+.primary-button:hover {transform:translateY(-3px);box-shadow:0 12px 25px #478b7040}
+.secondary-button {
+  border:1px solid #c9e5d4;border-radius:14px;
+  padding:14px 20px;background:#e8f6ed;
+  color:#478b70;font-weight:900;font-size:13px;
+}
+.home-actions {
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.features {
+  display:flex;justify-content:center;flex-wrap:wrap;gap:17px;
+  margin-top:27px;color:#77988a;font-size:12px;font-weight:800;
+}
+.winter-scene {position:relative}
+.snowman {
+  position:absolute;z-index:0;font-size:clamp(90px,15vw,155px);
+  filter:drop-shadow(0 10px 8px #8ba99b44);
+  animation:float 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.snowman-left {left:-105px;bottom:0}
+.snowman-right {right:-105px;bottom:0;animation-delay:1.5s}
+.tree {
+  position:absolute;font-size:clamp(55px,8vw,85px);
+  animation:float 5s ease-in-out infinite;pointer-events:none;
+}
+.tree-left {left:-30px;top:0}
+.tree-right {right:-30px;top:0;animation-delay:1s}
+.gift {position:absolute;font-size:55px;pointer-events:none}
+.gift-left {left:5%;bottom:15px}
+.gift-right {right:5%;bottom:15px}
+.panel {
+  width:100%;max-width:760px;position:relative;
+  padding:30px;border-radius:25px;
+  background:#ffffffed;border:2px solid #e5eee6;
+  box-shadow:0 20px 60px #789d8c25;
+  animation:appear .5s ease;
+}
+.panel:before {
+  content:"";position:absolute;top:0;left:12%;right:12%;
+  height:3px;border-radius:5px;
+  background:linear-gradient(90deg,#f4c9d0,#e9c36c,#a9d9bd);
+}
+.back-button {
+  display:block;margin-bottom:20px;border:0;background:none;
+  color:#579477;font-weight:900;font-size:13px;
+}
+.panel-decoration,.take-decoration {
+  text-align:center;font-size:65px;margin-bottom:10px;
+}
+.page-title {
+  text-align:center;font:800 clamp(32px,7vw,49px) 'Playfair Display',serif;
+  color:#477d68;margin-bottom:12px;
+}
+.intro {
+  text-align:center;color:#82988d;font-size:13px;
+  line-height:1.8;margin-bottom:23px;
+}
+.step-indicator {
+  text-align:center;color:#d29c4c;font-size:12px;
+  font-weight:900;letter-spacing:1px;margin-bottom:20px;
+}
+.field {margin:17px 0}
+.field label,.question-card label {
+  display:block;color:#60967b;font-size:12px;
+  font-weight:900;margin-bottom:8px;
+}
+input[type=text],input:not([type]) {
+  width:100%;padding:13px 14px;color:#405e54;
+  background:#f8fcf9;border:1px solid #dcebe1;
+  border-radius:12px;outline:none;font-size:13px;
+}
+input:focus {border-color:#79b99a;box-shadow:0 0 0 3px #79b99a22}
+input::placeholder {color:#a4b5aa}
+.questions-heading {font-size:19px;color:#477d68;margin:27px 0 12px}
+.question-card {
+  background:linear-gradient(135deg,#fffaf0,#f0faf4);
+  border:2px solid #e3eee5;border-radius:19px;
+  padding:20px;margin:15px 0;
+  box-shadow:0 7px 18px #86ad9912;
+}
+.question-heading {
+  color:#d59c4a;font-size:14px;font-weight:900;margin-bottom:14px;
+}
+.question-card p {
+  color:#456257;font-size:15px;line-height:1.7;margin-bottom:15px;
+}
+.option-input {margin:11px 0}
+.option-input input {margin-top:5px}
+.correct-title {margin-top:18px;color:#698b79;font-size:12px;font-weight:900}
+.correct-options {display:flex;flex-wrap:wrap;gap:13px;margin-top:10px}
+.correct-options label {
+  display:flex;align-items:center;gap:6px;
+  color:#60786b;font-size:12px;cursor:pointer;
+}
+input[type=radio] {accent-color:#579477;cursor:pointer}
+.answer-option {
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border:2px solid #e4eee7;
+  border-radius:14px;padding:15px;margin:10px 0;
+  color:#526d60;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.2s;
+}
+.answer-option:hover {background:#f0faf4;border-color:#9acdad;transform:translateX(3px)}
+.answer-option:has(input:checked) {
+  background:#e5f6eb;border-color:#65a985;color:#356b51;
+}
+.answer-option input {width:18px;height:18px;flex-shrink:0}
+.submit-button {width:100%;margin-top:22px}
+.share-box {
+  margin-top:25px;padding:22px;
+  border:2px solid #e9d7a9;border-radius:18px;
+  background:#fffaf0;text-align:center;
+}
+.share-box h2 {color:#d19b47;font-size:22px;margin-bottom:10px}
+.share-box p {font-size:13px;color:#788e81;margin-bottom:13px}
+.share-row {display:flex;gap:8px}
+.copy-button {
+  border:0;border-radius:10px;padding:0 18px;
+  color:#fff;background:#579477;font-weight:900;
+}
+.copy-message {margin-top:10px;color:#579477!important}
+.small-note {font-size:11px!important;color:#9aab9f!important;margin-top:13px}
+.success-icon,.error-decoration {text-align:center;font-size:75px;margin-bottom:15px}
+.message {text-align:center;color:#6e897b;line-height:1.8;font-size:14px}
+.score {text-align:center;font-size:35px;color:#d6a044;font-weight:900;margin:14px}
+.progress-track {
+  height:11px;background:#e7f0e8;border-radius:20px;
+  overflow:hidden;margin:14px 0;
+}
+.progress-fill {
+  height:100%;width:0;
+  background:linear-gradient(90deg,#f1c66e,#76b99a);
+  border-radius:20px;transition:.3s;
+}
+.progress-caption {text-align:center;font-size:12px;color:#86a092;font-weight:900}
+.result-row {padding:16px;margin:12px 0;border:1px solid #e5eee7;border-radius:14px;background:#f8fcf9}
+.result-row strong {color:#579477}
+.result-row p {font-size:12px;color:#82988d;margin-top:5px}
+.leaderboard {margin-top:20px}
+.leader-card {
+  display:flex;align-items:center;gap:13px;
+  padding:15px;margin:10px 0;border:1px solid #e3eee6;
+  border-radius:17px;background:#f8fcf9;
+}
+.leader-card.first {
+  background:linear-gradient(110deg,#fff0c7,#fffaf0);
+  border:2px solid #e7c36d;padding:21px 15px;
+  box-shadow:0 8px 20px #e9c36d22;
+}
+.rank {font-size:25px;min-width:40px;text-align:center}
+.leader-info {flex:1;min-width:0}
+.leader-info strong {color:#416b59}
+.leader-info p {font-size:11px;color:#91a397;margin-top:4px}
+.leader-score {font-size:20px;font-weight:900;color:#579477}
+.empty-state {
+  padding:24px;text-align:center;background:#f4faf5;
+  border-radius:16px;color:#81988a;font-size:13px;line-height:1.8;
+}
+.my-quizzes {
+  max-width:550px;margin:25px auto 0;padding:20px;
+  background:#ffffffed;border:1px solid #dcebe1;border-radius:20px;
+  text-align:left;
+}
+.my-quizzes h3 {color:#477d68;margin-bottom:12px}
+.quiz-owner-card {
+  padding:14px;margin:10px 0;background:#f0f8f3;
+  border-radius:14px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
+}
+.quiz-owner-card strong {font-size:12px;overflow-wrap:anywhere}
+.quiz-owner-card button {
+  border:0;background:#579477;color:white;
+  padding:10px 12px;border-radius:10px;
+  font-size:11px;font-weight:900;flex-shrink:0;
+}
+#snow {
+  position:fixed;inset:0;overflow:hidden;
+  pointer-events:none;z-index:20;
+}
+.snowflake {
+  position:absolute;top:-25px;color:#fff;
+  opacity:.85;animation:snowfall linear infinite;
+  text-shadow:0 1px 3px #a6c5ba;
+}
+footer {
+  text-align:center;padding:22px;color:#91a69a;
+  font-size:11px;border-top:1px solid #e5eee6;
+}
+button:disabled {opacity:.6;cursor:wait}
+@keyframes snowfall {to{transform:translateY(110vh) translateX(45px) rotate(360deg)}}
+@keyframes float {0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@keyframes appear {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px) {
+  .snowman-left {left:-35px}.snowman-right {right:-35px}
+}
+@media(max-width:600px) {
+  header {padding:15px 5%}
+  .logo {font-size:15px}
+  .header-label {font-size:8px;letter-spacing:1px}
+  main {padding:30px 12px 55px}
+  .hero {padding:35px 5px}
+  .snowman {font-size:70px}
+  .snowman-left {left:-5px;bottom:-45px}
+  .snowman-right {right:-5px;bottom:-45px}
+  .tree {font-size:38px}
+  .tree-left {left:0;top:-25px}
+  .tree-right {right:0;top:-25px}
+  .gift {font-size:35px}
+  .panel {padding:22px 14px;border-radius:19px}
+  .page-title {font-size:34px}
+  .question-card {padding:15px}
+  .share-row {flex-direction:column}
+  .copy-button {padding:13px}
+  .home-actions {flex-direction:column}
+  .home-actions button {width:100%}
+  .leader-card {padding:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style>
 </head>
+
 <body>
 <div id="snow"></div>
-<header><div class="logo">🎄 KİM YAPARDI?</div><div class="header-label">KIŞ MASALI ✨</div></header>
+
+<header>
+  <div class="logo">🎄 KİM YAPARDI?</div>
+  <div class="header-label">KIŞ MASALI ✨</div>
+</header>
 
 <main>
 <section id="homeScreen" class="screen">
- <div class="hero winter-scene">
-  <div class="tree tree-left">🎄</div><div class="tree tree-right">🎄</div>
-  <div class="snowman snowman-left">☃️</div><div class="snowman snowman-right">☃️</div>
-  <div class="tag">❄️ KIŞIN EN EĞLENCELİ TESTİ ❄️</div>
-  <h1>KİM<br><span>YAPARDI?</span></h1>
-  <h2>Arkadaşlarını ne kadar tanıyorsun? 🎅</h2>
-  <p class="hero-description">Kendi sorularını hazırla, arkadaşlarına gönder. Bakalım seni ne kadar iyi tanıyorlar?</p>
-  <button class="primary-button" id="createButton">🎁 HEMEN TEST OLUŞTUR</button>
-  <div class="features"><span>❄️ 10 Eğlenceli Soru</span><span>🎄 Kişiye Özel Test</span><span>🏆 Sonuçları Gör</span></div>
- </div>
+  <div class="hero winter-scene">
+    <div class="tree tree-left">🎄</div>
+    <div class="tree tree-right">🎄</div>
+    <div class="snowman snowman-left">☃️</div>
+    <div class="snowman snowman-right">⛄</div>
+    <div class="gift gift-left">🎁</div>
+    <div class="gift gift-right">🎁</div>
+
+    <div class="tag">❄️ KIŞIN EN EĞLENCELİ TESTİ ❄️</div>
+    <h1>KİM<br><span>YAPARDI?</span></h1>
+    <h2>Arkadaşlarını ne kadar tanıyorsun? 🎅</h2>
+    <p class="hero-description">
+      Kendi testini hazırla, arkadaşlarına gönder.
+      Bakalım seni kim ne kadar iyi tanıyor?
+    </p>
+
+    <div class="home-actions">
+      <button class="primary-button" id="createButton">🎁 TEST OLUŞTUR</button>
+      <button class="secondary-button" id="homeResultsButton">🏆 SONUÇLARIM</button>
+    </div>
+
+    <div id="myQuizzes" class="my-quizzes hidden"></div>
+
+    <div class="features">
+      <span>❄️ 10 Eğlenceli Soru</span>
+      <span>🎄 Kişiye Özel Test</span>
+      <span>🏆 Liderlik Tablosu</span>
+    </div>
+  </div>
 </section>
 
 <section id="createScreen" class="screen hidden">
- <div class="panel">
-  <button class="back-button" id="backHome">← Ana sayfaya dön</button>
-  <div class="panel-decoration">☃️</div>
-  <div class="tag">❄️ KENDİ TESTİNİ HAZIRLA</div>
-  <h2 class="page-title">Test Oluştur</h2>
-  <p class="intro">Sorularını yaz, doğru cevapları seç ve arkadaşlarınla paylaş.</p>
-  <div class="step-indicator">🎄 10 SORU · 4 SEÇENEK · 1 TEST 🎄</div>
-  <form id="quizForm">
-   <div class="field"><label for="creatorName">Adın</label><input id="creatorName" type="text" placeholder="Adını yaz..." required maxlength="40"></div>
-   <div class="field"><label for="quizTitle">Testinin başlığı</label><input id="quizTitle" type="text" placeholder="Örn: Beni ne kadar tanıyorsun?" required maxlength="80"></div>
-   <h3 class="questions-heading">❄️ Soruların</h3>
-   <div id="questions"></div>
-   <button class="primary-button submit-button" type="submit" id="makeQuizButton">🎁 TESTİ OLUŞTUR</button>
-  </form>
-  <div id="shareBox" class="share-box hidden">
-   <h2>🎉 Testin hazır!</h2><p>Bu bağlantıyı arkadaşlarına gönder.</p>
-   <div class="share-row"><input id="shareLink" type="text" readonly><button id="copyButton" class="copy-button" type="button">KOPYALA</button></div>
-   <p id="copyMessage" class="copy-message"></p>
-   <button id="viewResultsButton" class="primary-button" type="button">🏆 SONUÇLARIMA BAK</button>
-   <p class="small-note">Sonuçları yalnızca testi oluşturan kişi görebilir.</p>
+  <div class="panel">
+    <button class="back-button" id="backHome">← Ana sayfaya dön</button>
+    <div class="panel-decoration">☃️🎁</div>
+    <div class="tag">❄️ KENDİ TESTİNİ HAZIRLA</div>
+    <h2 class="page-title">Test Oluştur</h2>
+    <p class="intro">Sorularını yaz, doğru cevapları seç ve arkadaşlarınla paylaş!</p>
+    <div class="step-indicator">🎄 10 SORU · 4 SEÇENEK · 1 TEST 🎄</div>
+
+    <form id="quizForm">
+      <div class="field">
+        <label for="creatorName">Adın</label>
+        <input id="creatorName" type="text" placeholder="Adını yaz..." required maxlength="40">
+      </div>
+      <div class="field">
+        <label for="quizTitle">Testinin başlığı</label>
+        <input id="quizTitle" type="text" placeholder="Örn: Beni ne kadar tanıyorsun?" required maxlength="80">
+      </div>
+      <h3 class="questions-heading">❄️ Soruların</h3>
+      <div id="questions"></div>
+      <button class="primary-button submit-button" type="submit" id="makeQuizButton">🎁 TESTİ OLUŞTUR</button>
+    </form>
+
+    <div id="shareBox" class="share-box hidden">
+      <h2>🎉 Testin hazır!</h2>
+      <p>Bu bağlantıyı arkadaşlarına gönder.</p>
+      <div class="share-row">
+        <input id="shareLink" type="text" readonly>
+        <button id="copyButton" class="copy-button" type="button">KOPYALA</button>
+      </div>
+      <p id="copyMessage" class="copy-message"></p>
+      <button id="viewResultsButton" class="primary-button" type="button">🏆 SONUÇLARIMA BAK</button>
+      <p class="small-note">Sonuçları yalnızca testi oluşturan kişi görebilir.</p>
+    </div>
   </div>
- </div>
 </section>
 
 <section id="takeScreen" class="screen hidden">
- <div class="panel">
-  <div class="take-decoration">⛄</div><div class="tag">🎄 ARKADAŞININ TESTİ</div>
-  <h2 id="takeTitle" class="page-title">Test</h2><p id="takeCreator" class="intro"></p>
-  <form id="answerForm">
-   <div class="field"><label for="participantName">Adın</label><input id="participantName" type="text" placeholder="Adını yaz..." required maxlength="40"></div>
-   <div id="takeQuestions"></div>
-   <button class="primary-button submit-button" type="submit" id="sendAnswersButton">❄️ CEVAPLARIMI GÖNDER</button>
-  </form>
-  <div id="thanksBox" class="hidden"><div class="success-icon">🎉</div><h2 class="page-title">Harika!</h2><p class="message">Cevapların başarıyla gönderildi.</p><div id="scoreDisplay" class="score"></div></div>
- </div>
+  <div class="panel">
+    <div class="take-decoration">⛄🎄</div>
+    <div class="tag">🎄 ARKADAŞININ TESTİ</div>
+    <h2 id="takeTitle" class="page-title">Test</h2>
+    <p id="takeCreator" class="intro"></p>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="quizProgress"></div>
+    </div>
+    <p id="questionProgress" class="progress-caption">0 / 10 soru cevaplandı</p>
+
+    <form id="answerForm">
+      <div class="field">
+        <label for="participantName">Adın</label>
+        <input id="participantName" type="text" placeholder="Adını yaz..." required maxlength="40">
+      </div>
+      <div id="takeQuestions"></div>
+      <button class="primary-button submit-button" type="submit" id="sendAnswersButton">❄️ CEVAPLARIMI GÖNDER</button>
+    </form>
+
+    <div id="thanksBox" class="hidden">
+      <div class="success-icon">🎉🎁</div>
+      <h2 class="page-title">Harika!</h2>
+      <p class="message">Cevapların başarıyla gönderildi. Katıldığın için teşekkürler!</p>
+      <div id="scoreDisplay" class="score"></div>
+    </div>
+  </div>
 </section>
 
 <section id="resultsScreen" class="screen hidden">
- <div class="panel">
-  <button class="back-button" id="resultsBack">← Geri dön</button>
-  <div class="panel-decoration">🏆</div>
-  <div class="tag">❄️ TEST SONUÇLARI</div>
-  <h2 class="page-title">Sonuçların</h2>
-  <p id="resultsSubtitle" class="intro">Arkadaşlarının cevapları burada görünecek.</p>
-  <div id="resultsList"></div>
-  <button class="secondary-button" id="refreshResults" type="button">↻ SONUÇLARI YENİLE</button>
- </div>
+  <div class="panel">
+    <button class="back-button" id="resultsBack">← Geri dön</button>
+    <div class="panel-decoration">🏆🎄</div>
+    <div class="tag">❄️ BÜYÜK YARIŞMA</div>
+    <h2 class="page-title">Liderlik Tablosu</h2>
+    <p id="resultsSubtitle" class="intro">Arkadaşlarının sıralaması burada görünecek.</p>
+    <div id="resultsList" class="leaderboard"></div>
+    <button class="secondary-button submit-button" id="refreshResults" type="button">↻ SONUÇLARI YENİLE</button>
+  </div>
 </section>
 
 <section id="errorScreen" class="screen hidden">
- <div class="panel"><div class="error-decoration">😕</div><h2 class="page-title">Bir sorun oluştu</h2><p id="errorMessage" class="message">Test bulunamadı.</p><button class="primary-button submit-button" id="homeButton">ANA SAYFAYA DÖN</button></div>
+  <div class="panel">
+    <div class="error-decoration">😕❄️</div>
+    <h2 class="page-title">Bir sorun oluştu</h2>
+    <p id="errorMessage" class="message">Test bulunamadı.</p>
+    <button class="primary-button submit-button" id="homeButton">ANA SAYFAYA DÖN</button>
+  </div>
 </section>
 </main>
+
 <footer>❄️ Sevgiyle hazırlandı · KİM YAPARDI? 🎄</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const screens=["homeScreen","createScreen","takeScreen","resultsScreen","errorScreen"];
-let currentQuiz=null,currentQuizId=null,lastScreen="homeScreen";
+const $ = id => document.getElementById(id);
 
-function showScreen(id){screens.forEach(s=>$(s).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
-function showError(msg){$("errorMessage").textContent=msg;showScreen("errorScreen");}
-function snow(){for(let i=0;i<65;i++){let f=document.createElement("span");f.className="snowflake";f.textContent=["❄","❅","❆","·"][Math.floor(Math.random()*4)];f.style.left=Math.random()*100+"%";f.style.fontSize=8+Math.random()*14+"px";f.style.animationDuration=7+Math.random()*12+"s";f.style.animationDelay=-Math.random()*15+"s";$("snow").appendChild(f);}}
+const screens = [
+  "homeScreen","createScreen","takeScreen","resultsScreen","errorScreen"
+];
+
+let currentQuiz = null;
+let currentQuizId = null;
+let lastScreen = "homeScreen";
+
+function showScreen(id) {
+  screens.forEach(s => $(s).classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showError(msg) {
+  $("errorMessage").textContent = msg;
+  showScreen("errorScreen");
+}
+
+function snow() {
+  for(let i=0;i<65;i++) {
+    const f=document.createElement("span");
+    f.className="snowflake";
+    f.textContent=["❄","❅","❆","·"][Math.floor(Math.random()*4)];
+    f.style.left=Math.random()*100+"%";
+    f.style.fontSize=8+Math.random()*14+"px";
+    f.style.animationDuration=7+Math.random()*12+"s";
+    f.style.animationDelay=-Math.random()*15+"s";
+    $("snow").appendChild(f);
+  }
+}
 snow();
 
-function buildQuestions(){
- const box=$("questions");box.innerHTML="";
- for(let i=0;i<10;i++){
-  const card=document.createElement("div");card.className="question-card";
-  card.innerHTML=`<div class="question-heading">❄️ SORU ${i+1} / 10</div>
-  <div class="field"><label for="question${i}">Sorun</label><input id="question${i}" type="text" placeholder="Sorunu yaz..." required maxlength="250"></div>
-  ${[0,1,2,3].map(n=>`<div class="option-input"><label for="q${i}option${n}">Seçenek ${n+1}</label><input id="q${i}option${n}" type="text" placeholder="${n+1}. seçeneği yaz..." required maxlength="150"></div>`).join("")}
-  <div class="correct-title">⭐ Doğru cevap hangisi?</div>
-  <div class="correct-options">${[0,1,2,3].map(n=>`<label><input type="radio" name="correct${i}" value="${n}" required> ${n+1}. seçenek</label>`).join("")}</div>`;
-  box.appendChild(card);
- }
+function buildQuestions() {
+  const box=$("questions");
+  box.innerHTML="";
+
+  for(let i=0;i<10;i++) {
+    const card=document.createElement("div");
+    card.className="question-card";
+
+    card.innerHTML=`
+      <div class="question-heading">❄️ SORU ${i+1} / 10</div>
+      <div class="field">
+        <label for="question${i}">Sorun</label>
+        <input id="question${i}" type="text" placeholder="Sorunu yaz..." required maxlength="250">
+      </div>
+      ${[0,1,2,3].map(n=>`
+        <div class="option-input">
+          <label for="q${i}option${n}">Seçenek ${n+1}</label>
+          <input id="q${i}option${n}" type="text" placeholder="${n+1}. seçeneği yaz..." required maxlength="150">
+        </div>
+      `).join("")}
+      <div class="correct-title">⭐ Doğru cevap hangisi?</div>
+      <div class="correct-options">
+        ${[0,1,2,3].map(n=>`
+          <label>
+            <input type="radio" name="correct${i}" value="${n}" required>
+            ${n+1}. seçenek
+          </label>
+        `).join("")}
+      </div>
+    `;
+    box.appendChild(card);
+  }
 }
 buildQuestions();
 
-$("createButton").onclick=()=>showScreen("createScreen");
+$("createButton").onclick=()=>{
+  $("quizForm").classList.remove("hidden");
+  $("shareBox").classList.add("hidden");
+  $("makeQuizButton").classList.remove("hidden");
+  showScreen("createScreen");
+};
+
 $("backHome").onclick=()=>showScreen("homeScreen");
-$("homeButton").onclick=()=>{location.hash="";showScreen("homeScreen");};
-$("resultsBack").onclick=()=>showScreen(lastScreen==="createScreen"?"createScreen":"homeScreen");
+
+$("homeButton").onclick=()=>{
+  location.hash="";
+  showScreen("homeScreen");
+};
+
+$("resultsBack").onclick=()=>showScreen(lastScreen);
 
 $("quizForm").addEventListener("submit",async e=>{
- e.preventDefault();const btn=$("makeQuizButton");btn.disabled=true;btn.textContent="Hazırlanıyor...";
- try{
-  const questions=[],answerKey=[];
-  for(let i=0;i<10;i++){
-   const selected=document.querySelector(`input[name="correct${i}"]:checked`);
-   if(!selected)throw Error(`${i+1}. sorunun doğru cevabını seç.`);
-   questions.push({question:$("question"+i).value.trim(),options:[0,1,2,3].map(n=>$("q"+i+"option"+n).value.trim())});
-   answerKey.push(Number(selected.value));
+  e.preventDefault();
+
+  const btn=$("makeQuizButton");
+  btn.disabled=true;
+  btn.textContent="Hazırlanıyor...";
+
+  try {
+    const questions=[];
+    const answerKey=[];
+
+    for(let i=0;i<10;i++) {
+      const selected=document.querySelector(`input[name="correct${i}"]:checked`);
+      if(!selected) throw Error(`${i+1}. sorunun doğru cevabını seç.`);
+
+      questions.push({
+        question:$("question"+i).value.trim(),
+        options:[0,1,2,3].map(n=>$("q"+i+"option"+n).value.trim())
+      });
+
+      answerKey.push(Number(selected.value));
+    }
+
+    const res=await fetch("/api/create-quiz",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        creatorName:$("creatorName").value.trim(),
+        title:$("quizTitle").value.trim(),
+        questions,
+        answerKey
+      })
+    });
+
+    const data=await res.json();
+    if(!res.ok) throw Error(data.error||"Test oluşturulamadı.");
+    if(!data.id||!data.ownerToken) throw Error("Sunucu test kimliğini döndürmedi.");
+
+    currentQuizId=data.id;
+    localStorage.setItem("kimyapardi_owner_"+data.id,data.ownerToken);
+
+    $("shareLink").value=location.origin+location.pathname+"#test="+encodeURIComponent(data.id);
+    $("shareBox").classList.remove("hidden");
+    btn.classList.add("hidden");
+    $("shareBox").scrollIntoView({behavior:"smooth",block:"center"});
+
+  } catch(err) {
+    alert(err.message||"Bir hata oluştu.");
+  } finally {
+    btn.disabled=false;
+    if(!btn.classList.contains("hidden")) btn.textContent="🎁 TESTİ OLUŞTUR";
   }
-  const res=await fetch("/api/create-quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({creatorName:$("creatorName").value.trim(),title:$("quizTitle").value.trim(),questions,answerKey})});
-  const data=await res.json();if(!res.ok)throw Error(data.error||"Test oluşturulamadı.");
-  if(!data.id||!data.ownerToken)throw Error("Sunucu test kimliğini döndürmedi.");
-  currentQuizId=data.id;
-  localStorage.setItem("kimyapardi_owner_"+data.id,data.ownerToken);
-  $("shareLink").value=location.origin+location.pathname+"#test="+encodeURIComponent(data.id);
-  $("shareBox").classList.remove("hidden");btn.classList.add("hidden");
-  $("shareBox").scrollIntoView({behavior:"smooth",block:"center"});
- }catch(err){alert(err.message||"Bir hata oluştu.");}
- finally{btn.disabled=false;btn.textContent="🎁 TESTİ OLUŞTUR";}
 });
 
 $("copyButton").onclick=async()=>{
- try{await navigator.clipboard.writeText($("shareLink").value);}
- catch{$("shareLink").select();document.execCommand("copy");}
- $("copyMessage").textContent="✓ Bağlantı kopyalandı!";
+  try {
+    await navigator.clipboard.writeText($("shareLink").value);
+  } catch {
+    $("shareLink").select();
+    document.execCommand("copy");
+  }
+  $("copyMessage").textContent="✓ Bağlantı kopyalandı!";
 };
 
-async function loadQuiz(id){
- try{
-  const res=await fetch("/api/quiz?id="+encodeURIComponent(id));const data=await res.json();
-  if(!res.ok)throw Error(data.error||"Test bulunamadı.");
-  currentQuiz=data;currentQuizId=id;
-  $("takeTitle").textContent=data.title;
-  $("takeCreator").textContent=(data.creator_name||"Bir arkadaşın")+" tarafından hazırlandı 🎄";
-  const box=$("takeQuestions");box.innerHTML="";
-  data.questions.forEach((q,i)=>{
-   const card=document.createElement("div");card.className="question-card";
-   const head=document.createElement("div");head.className="question-heading";head.textContent=`❄️ SORU ${i+1} / 10`;
-   const p=document.createElement("p");p.textContent=q.question;card.append(head,p);
-   q.options.forEach((op,n)=>{
-    const label=document.createElement("label");label.className="answer-option";
-    const radio=document.createElement("input");radio.type="radio";radio.name="answer"+i;radio.value=n;radio.required=true;
-    const span=document.createElement("span");span.textContent=op;label.append(radio,span);card.append(label);
-   });box.append(card);
-  });
-  $("answerForm").classList.remove("hidden");$("thanksBox").classList.add("hidden");showScreen("takeScreen");
- }catch(err){showError(err.message);}
+function updateQuizProgress() {
+  const answered=document.querySelectorAll(
+    '#takeQuestions input[type="radio"]:checked'
+  ).length;
+
+  $("quizProgress").style.width=(answered*10)+"%";
+  $("questionProgress").textContent=answered+" / 10 soru cevaplandı";
+}
+
+async function loadQuiz(id) {
+  try {
+    const res=await fetch("/api/quiz?id="+encodeURIComponent(id));
+    const data=await res.json();
+
+    if(!res.ok) throw Error(data.error||"Test bulunamadı.");
+
+    if(!Array.isArray(data.questions)||data.questions.length!==10) {
+      throw Error("Bu testin soruları düzgün yüklenemedi.");
+    }
+
+    currentQuiz=data;
+    currentQuizId=id;
+
+    $("takeTitle").textContent=data.title;
+    $("takeCreator").textContent=(data.creator_name||"Bir arkadaşın")+" tarafından hazırlandı 🎄";
+
+    const box=$("takeQuestions");
+    box.innerHTML="";
+
+    $("participantName").value="";
+    $("quizProgress").style.width="0%";
+    $("questionProgress").textContent="0 / 10 soru cevaplandı";
+
+    data.questions.forEach((q,i)=>{
+      const card=document.createElement("div");
+      card.className="question-card";
+
+      const head=document.createElement("div");
+      head.className="question-heading";
+      head.textContent=`❄️ SORU ${i+1} / 10`;
+
+      const p=document.createElement("p");
+      p.textContent=q.question;
+
+      card.append(head,p);
+
+      q.options.forEach((op,n)=>{
+        const label=document.createElement("label");
+        label.className="answer-option";
+
+        const radio=document.createElement("input");
+        radio.type="radio";
+        radio.name="answer"+i;
+        radio.value=n;
+        radio.required=true;
+        radio.addEventListener("change",updateQuizProgress);
+
+        const span=document.createElement("span");
+        span.textContent=op;
+
+        label.append(radio,span);
+        card.append(label);
+      });
+
+      box.append(card);
+    });
+
+    $("answerForm").classList.remove("hidden");
+    $("thanksBox").classList.add("hidden");
+    $("sendAnswersButton").disabled=false;
+    $("sendAnswersButton").textContent="❄️ CEVAPLARIMI GÖNDER";
+
+    showScreen("takeScreen");
+
+  } catch(err) {
+    showError(err.message);
+  }
 }
 
 $("answerForm").addEventListener("submit",async e=>{
- e.preventDefault();const btn=$("sendAnswersButton");btn.disabled=true;btn.textContent="Gönderiliyor...";
- try{
-  const answers=[];
-  for(let i=0;i<10;i++){const r=document.querySelector(`input[name="answer${i}"]:checked`);if(!r)throw Error(`${i+1}. soruyu cevapla.`);answers.push(Number(r.value));}
-  const res=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({quizId:currentQuizId,participantName:$("participantName").value.trim(),answers})});
-  const data=await res.json();if(!res.ok)throw Error(data.error||"Cevap gönderilemedi.");
-  $("answerForm").classList.add("hidden");$("thanksBox").classList.remove("hidden");
-  $("scoreDisplay").textContent=typeof data.score==="number"?data.score+" / 10":"Cevapların kaydedildi!";
- }catch(err){alert(err.message);}
- finally{btn.disabled=false;btn.textContent="❄️ CEVAPLARIMI GÖNDER";}
+  e.preventDefault();
+
+  const btn=$("sendAnswersButton");
+  btn.disabled=true;
+  btn.textContent="Gönderiliyor...";
+
+  try {
+    const answers=[];
+
+    for(let i=0;i<10;i++) {
+      const r=document.querySelector(`input[name="answer${i}"]:checked`);
+      if(!r) throw Error(`${i+1}. soruyu cevapla.`);
+      answers.push(Number(r.value));
+    }
+
+    const res=await fetch("/api/submit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        quizId:currentQuizId,
+        participantName:$("participantName").value.trim(),
+        answers
+      })
+    });
+
+    const data=await res.json();
+    if(!res.ok) throw Error(data.error||"Cevap gönderilemedi.");
+
+    $("answerForm").classList.add("hidden");
+    $("thanksBox").classList.remove("hidden");
+
+    $("scoreDisplay").textContent=
+      typeof data.score==="number"
+        ?data.score+" / 10"
+        :"Cevapların kaydedildi!";
+
+  } catch(err) {
+    alert(err.message);
+    btn.disabled=false;
+    btn.textContent="❄️ CEVAPLARIMI GÖNDER";
+  }
 });
 
-async function loadResults(id){
- const token=localStorage.getItem("kimyapardi_owner_"+id);
- if(!token){showError("Bu testin sahibi olduğunuzu doğrulayamadık. Testi oluşturduğunuz tarayıcıda açmalısınız.");return;}
- lastScreen=$("createScreen").classList.contains("hidden")?"homeScreen":"createScreen";
- showScreen("resultsScreen");$("resultsList").textContent="Sonuçlar yükleniyor...";
- try{
-  const res=await fetch("/api/results?id="+encodeURIComponent(id),{headers:{"x-owner-token":token}});
-  const data=await res.json();if(!res.ok)throw Error(data.error||"Sonuçlar alınamadı.");
-  const submissions=data.submissions||[];const list=$("resultsList");list.innerHTML="";
-  $("resultsSubtitle").textContent=`Toplam ${submissions.length} kişi testini çözdü.`;
-  if(!submissions.length){list.textContent="Henüz kimse testini çözmedi. Bağlantını arkadaşlarınla paylaş! 🎄";return;}
-  submissions.forEach((item,index)=>{
-   const row=document.createElement("div");row.className="result-row";
-   const name=document.createElement("strong");name.textContent=`${index+1}. ${item.participant_name}`;
-   const score=document.createElement("p");score.textContent=`Puanı: ${item.score} / 10`;
-   const date=document.createElement("p");date.textContent=item.created_at?new Date(item.created_at).toLocaleString("tr-TR"):"";
-   row.append(name,score,date);list.appendChild(row);
-  });
- }catch(err){$("resultsList").textContent=err.message;}
+async function loadResults(id) {
+  const token=localStorage.getItem("kimyapardi_owner_"+id);
+
+  if(!token) {
+    showError("Bu testin sahibi olduğunuzu doğrulayamadık. Testi oluşturduğunuz tarayıcıda açmalısınız.");
+    return;
+  }
+
+  lastScreen=$("createScreen").classList.contains("hidden")
+    ?"homeScreen"
+    :"createScreen";
+
+  currentQuizId=id;
+  showScreen("resultsScreen");
+  $("resultsList").textContent="Sonuçlar yükleniyor...";
+
+  try {
+    const res=await fetch("/api/results?id="+encodeURIComponent(id),{
+      headers:{"x-owner-token":token}
+    });
+
+    const data=await res.json();
+    if(!res.ok) throw Error(data.error||"Sonuçlar alınamadı.");
+
+    const submissions=data.submissions||[];
+
+    submissions.sort((a,b)=>Number(b.score)-Number(a.score));
+
+    const list=$("resultsList");
+    list.innerHTML="";
+
+    $("resultsSubtitle").textContent=
+      `🎄 Toplam ${submissions.length} kişi testini çözdü!`;
+
+    if(!submissions.length) {
+      list.innerHTML='<div class="empty-state">☃️ Henüz kimse testini çözmedi.<br>Test bağlantını arkadaşlarınla paylaş ve yarışmayı başlat!</div>';
+      return;
+    }
+
+    submissions.forEach((item,index)=>{
+      const row=document.createElement("div");
+      row.className="leader-card"+(index===0?" first":"");
+
+      const rank=document.createElement("div");
+      rank.className="rank";
+      rank.textContent=index===0?"👑":index===1?"🥈":index===2?"🥉":(index+1)+".";
+
+      const info=document.createElement("div");
+      info.className="leader-info";
+
+      const name=document.createElement("strong");
+      name.textContent=item.participant_name||"İsimsiz katılımcı";
+
+      const date=document.createElement("p");
+      date.textContent=item.created_at
+        ?new Date(item.created_at).toLocaleString("tr-TR")
+        :"";
+
+      info.append(name,date);
+
+      const score=document.createElement("div");
+      score.className="leader-score";
+      score.textContent=item.score+"/10";
+
+      row.append(rank,info,score);
+      list.appendChild(row);
+    });
+
+  } catch(err) {
+    $("resultsList").textContent=err.message;
+  }
 }
-$("viewResultsButton").onclick=()=>loadResults(currentQuizId);
-$("refreshResults").onclick=()=>{if(currentQuizId)loadResults(currentQuizId);else{const m=location.hash.match(/sonuc=([^&]+)/);if(m)loadResults(decodeURIComponent(m[1]));}};
-function route(){
- const hash=location.hash;
- const result=hash.match(/sonuc=([^&]+)/);
- const test=hash.match(/test=([^&]+)/);
- if(result){currentQuizId=decodeURIComponent(result[1]);loadResults(currentQuizId);}
- else if(test){loadQuiz(decodeURIComponent(test[1]));}
+
+$("viewResultsButton").onclick=()=>{
+  if(currentQuizId) loadResults(currentQuizId);
+};
+
+$("refreshResults").onclick=()=>{
+  if(currentQuizId) loadResults(currentQuizId);
+};
+
+$("homeResultsButton").onclick=async()=>{
+  const box=$("myQuizzes");
+  box.classList.toggle("hidden");
+  box.innerHTML="";
+
+  if(box.classList.contains("hidden")) return;
+
+  const heading=document.createElement("h3");
+  heading.textContent="🏆 Testlerim";
+  box.appendChild(heading);
+
+  const keys=Object.keys(localStorage).filter(
+    key=>key.startsWith("kimyapardi_owner_")
+  );
+
+  if(!keys.length) {
+    const empty=document.createElement("div");
+    empty.className="empty-state";
+    empty.textContent="Henüz bu tarayıcıda oluşturduğun bir test bulunamadı. Önce bir test oluştur! 🎄";
+    box.appendChild(empty);
+    return;
+  }
+
+  for(const key of keys) {
+    const id=key.replace("kimyapardi_owner_","");
+    const card=document.createElement("div");
+    card.className="quiz-owner-card";
+
+    const title=document.createElement("strong");
+    title.textContent="🎄 Test: "+id.slice(0,8);
+
+    try {
+      const res=await fetch("/api/quiz?id="+encodeURIComponent(id));
+      const data=await res.json();
+      if(res.ok&&data.title) title.textContent="🎄 "+data.title;
+    } catch {}
+
+    const button=document.createElement("button");
+    button.textContent="Sonuçları gör";
+    button.onclick=()=>loadResults(id);
+
+    card.append(title,button);
+    box.appendChild(card);
+  }
+};
+
+function route() {
+  const hash=location.hash;
+  const result=hash.match(/sonuc=([^&]+)/);
+  const test=hash.match(/test=([^&]+)/);
+
+  if(result) {
+    currentQuizId=decodeURIComponent(result[1]);
+    loadResults(currentQuizId);
+  } else if(test) {
+    loadQuiz(decodeURIComponent(test[1]));
+  } else {
+    showScreen("homeScreen");
+  }
 }
+
 window.addEventListener("hashchange",route);
 route();
 </script>
