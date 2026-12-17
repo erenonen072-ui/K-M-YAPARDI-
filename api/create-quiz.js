@@ -8,65 +8,42 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Bu işlem desteklenmiyor." });
+    return res.status(405).json({ error: "Bu yöntem desteklenmiyor." });
   }
 
   try {
-    const { creatorName, title, questions, correctAnswers } = req.body || {};
+    const { creatorName, title, questions, answerKey } = req.body || {};
 
-    if (
-      typeof creatorName !== "string" ||
-      typeof title !== "string" ||
-      !creatorName.trim() ||
-      !title.trim() ||
-      !Array.isArray(questions) ||
-      questions.length !== 10 ||
-      !Array.isArray(correctAnswers) ||
-      correctAnswers.length !== 10
-    ) {
-      return res.status(400).json({ error: "Test bilgileri geçersiz." });
+    if (!creatorName?.trim() || !title?.trim()) {
+      return res.status(400).json({ error: "Ad ve test başlığı gerekli." });
     }
 
-    for (const question of questions) {
-      if (
-        !question ||
-        typeof question.question !== "string" ||
-        !question.question.trim() ||
-        !Array.isArray(question.options) ||
-        question.options.length !== 4 ||
-        question.options.some(
-          option => typeof option !== "string" || !option.trim()
-        )
-      ) {
-        return res.status(400).json({ error: "Her soru 4 seçenek içermeli." });
+    if (!Array.isArray(questions) || questions.length !== 10 ||
+        !Array.isArray(answerKey) || answerKey.length !== 10) {
+      return res.status(400).json({ error: "Tam 10 soru gerekli." });
+    }
+
+    for (let i = 0; i < 10; i++) {
+      const q = questions[i];
+      if (!q || typeof q.question !== "string" ||
+          !q.question.trim() || !Array.isArray(q.options) ||
+          q.options.length !== 4 ||
+          q.options.some(o => typeof o !== "string" || !o.trim()) ||
+          !Number.isInteger(answerKey[i]) ||
+          answerKey[i] < 0 || answerKey[i] > 3) {
+        return res.status(400).json({ error: `${i + 1}. soru hatalı.` });
       }
     }
 
-    if (
-      correctAnswers.some(
-        answer => !Number.isInteger(answer) || answer < 0 || answer > 3
-      )
-    ) {
-      return res.status(400).json({ error: "Doğru cevaplar geçersiz." });
-    }
-
     const ownerToken = crypto.randomBytes(32).toString("hex");
-    const ownerTokenHash = crypto
-      .createHash("sha256")
-      .update(ownerToken)
-      .digest("hex");
+    const tokenHash = crypto.createHash("sha256").update(ownerToken).digest("hex");
 
     const rows = await sql`
       INSERT INTO quizzes
         (creator_name, title, questions, answer_key, owner_token_hash)
       VALUES
-        (
-          ${creatorName.trim().slice(0, 60)},
-          ${title.trim().slice(0, 100)},
-          ${JSON.stringify(questions)}::jsonb,
-          ${JSON.stringify(correctAnswers)}::jsonb,
-          ${ownerTokenHash}
-        )
+        (${creatorName.trim()}, ${title.trim()}, ${JSON.stringify(questions)}::jsonb,
+         ${JSON.stringify(answerKey)}::jsonb, ${tokenHash})
       RETURNING id
     `;
 
@@ -75,7 +52,7 @@ module.exports = async function handler(req, res) {
       ownerToken
     });
   } catch (error) {
-    console.error("Test oluşturma hatası:", error);
-    return res.status(500).json({ error: "Test oluşturulamadı." });
+    console.error(error);
+    return res.status(500).json({ error: "Test kaydedilemedi." });
   }
 };
