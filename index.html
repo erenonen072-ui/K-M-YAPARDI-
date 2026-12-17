@@ -4,56 +4,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071715">
-  <title>KİM YAPARDI? 🎄</title>
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="Kendi arkadaşlık testini oluştur. Bakalım seni en iyi kim tanıyor?">
+  <title>KİM YAPARDI? ☃️</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <div id="snow"></div>
 
   <header>
-    <a class="logo" href="#" id="homeButton">🎄 KİM YAPARDI?</a>
-    <span class="header-label">✨ YILBAŞI ÖZEL ✨</span>
+    <a class="logo" href="#" id="homeButton">
+      <span class="logo-icon">🎄</span>
+      KİM YAPARDI?
+    </a>
+    <span class="header-label">✦ KIŞ MASALI ✦</span>
   </header>
 
   <main>
-    <section id="homeScreen" class="screen hero">
-      <div class="decoration left">🎁</div>
-      <div class="decoration right">🔔</div>
 
-      <div class="tag">❄️ YENİ YIL, YENİ EĞLENCE ❄️</div>
+    <!-- ANA SAYFA -->
+    <section id="homeScreen" class="screen hero">
+
+      <div class="winter-scene">
+        <div class="decoration left">🎁</div>
+        <div class="decoration right">🔔</div>
+        <div class="snowman snowman-left">☃️</div>
+        <div class="snowman snowman-right">⛄</div>
+        <div class="tree tree-left">🎄</div>
+        <div class="tree tree-right">🎄</div>
+      </div>
+
+      <div class="tag">❄ YENİ YIL ÖZEL ETKİNLİĞİ ❄</div>
+
       <h1>KİM<br><span>YAPARDI?</span></h1>
+
       <h2>Arkadaşların seni gerçekten ne kadar tanıyor?</h2>
-      <p>Kendi testini hazırla, arkadaşlarına gönder. Bakalım seni en iyi kim tanıyor!</p>
+
+      <p>
+        Kendi testini hazırla, arkadaşlarına gönder.
+        Bakalım seni en iyi kim tanıyor? ❤️
+      </p>
 
       <button class="primary-button" id="createButton">
-        🎁 TESTİNİ OLUŞTUR ✨
+        🎁 TESTİNİ OLUŞTUR
+        <span>→</span>
       </button>
 
       <div class="features">
-        <span>❄️ Ücretsiz</span>
+        <span>❄ Ücretsiz</span>
         <span>🎄 Eğlenceli</span>
         <span>💌 Paylaşılabilir</span>
       </div>
+
+      <div class="hero-bottom">
+        <span>☃️</span>
+        <p>Bu kış arkadaşlığınızı test etmeye hazır mısınız?</p>
+        <span>❄️</span>
+      </div>
+
     </section>
 
+    <!-- TEST OLUŞTURMA -->
     <section id="createScreen" class="screen panel hidden">
-      <button class="back-button" id="backHome">← Ana sayfaya dön</button>
-      <div class="tag">🎄 KENDİ TESTİNİ HAZIRLA 🎄</div>
-      <h1 class="page-title">Testini oluştur ✨</h1>
-      <p class="intro">Sorularını yaz, doğru cevapları seç ve arkadaşlarına gönder!</p>
+
+      <button class="back-button" id="backHome">
+        ← Ana sayfaya dön
+      </button>
+
+      <div class="panel-decoration">☃️</div>
+
+      <div class="tag">🎄 SENİN TESTİN, SENİN KURALLARIN</div>
+
+      <h1 class="page-title">Haydi başlayalım!</h1>
+
+      <p class="intro">
+        Sorularını hazırla, doğru cevapları belirle
+        ve arkadaşlarının seni ne kadar tanıdığını keşfet.
+      </p>
+
+      <div class="step-indicator">
+        <span>01</span>
+        <div>
+          <strong>Testini hazırla</strong>
+          <small>10 soru · 4 seçenek</small>
+        </div>
+        <span class="step-gift">🎁</span>
+      </div>
 
       <form id="quizForm">
+
         <div class="field">
-          <label for="creatorName">Senin adın</label>
-          <input id="creatorName" name="creatorName" maxlength="35"
-                 placeholder="Örn. Eren" required>
+          <label for="creatorName">👤 Senin adın</label>
+          <input
+            id="creatorName"
+            name="creatorName"
+            maxlength="35"
+            placeholder="Örn. Eren"
+            required
+          >
         </div>
 
         <div class="field">
-          <label for="quizTitle">Testinin başlığı</label>
-          <input id="quizTitle" name="quizTitle" maxlength="60"
-                 placeholder="Örn. Eren'i ne kadar tanıyorsun?" required>
+          <label for="quizTitle">✨ Testinin başlığı</label>
+          <input
+            id="quizTitle"
+            name="quizTitle"
+            maxlength="60"
+            placeholder="Örn. Eren'i ne kadar tanıyorsun?"
+            required
+          >
+        </div>
+
+        <div class="questions-heading">
+          <div>
+            <h2>❄ Soruların</h2>
+            <p>Her soruya 4 seçenek ekle ve doğru cevabı işaretle.</p>
+          </div>
+          <span class="question-count">10 SORU</span>
         </div>
 
         <div id="questions"></div>
@@ -61,51 +129,99 @@
         <button class="primary-button submit-button" type="submit">
           🎁 TESTİMİ OLUŞTUR
         </button>
+
       </form>
 
       <div id="shareBox" class="share-box hidden">
-        <h2>🎉 Testin hazır!</h2>
-        <p>Bu bağlantıyı arkadaşlarına gönder:</p>
+        <div class="success-icon">🎉</div>
+        <h2>Testin hazır!</h2>
+        <p>Şimdi arkadaşlarına gönder ve seni ne kadar tanıdıklarını öğren.</p>
+
         <div class="share-row">
           <input id="shareLink" readonly>
-          <button type="button" id="copyButton" class="copy-button">Kopyala</button>
+          <button type="button" id="copyButton" class="copy-button">
+            Kopyala
+          </button>
         </div>
+
         <p id="copyMessage" class="copy-message" aria-live="polite"></p>
-        <p class="small-note">Bağlantıyı açan arkadaşların test sorularını görebilir ve cevaplayabilir.</p>
+
+        <p class="small-note">
+          💌 Bağlantıyı arkadaşlarınla paylaşabilirsin.
+        </p>
       </div>
+
     </section>
 
+    <!-- TEST ÇÖZME -->
     <section id="takeScreen" class="screen panel hidden">
-      <div class="tag">❄️ ARKADAŞLIK TESTİ ❄️</div>
+
+      <div class="take-decoration">⛄</div>
+
+      <div class="tag">❄ ARKADAŞLIK TESTİ ❄</div>
+
       <h1 class="page-title" id="takeTitle">Test</h1>
+
       <p class="intro" id="takeCreator"></p>
 
-      <form id="answerForm">
-        <div id="takeQuestions"></div>
-        <div class="field">
-          <label for="participantName">Senin adın</label>
-          <input id="participantName" maxlength="35"
-                 placeholder="Adını yaz" required>
-        </div>
-        <button class="primary-button submit-button" type="submit">
-          CEVAPLARIMI TAMAMLA 🎄
-        </button>
-      </form>
-      <div id="thanksBox" class="share-box hidden">
-        <h2>🎉 Testi tamamladın!</h2>
-        <p>Katıldığın için teşekkürler. ❤️</p>
-        <p class="small-note">Bu ilk sürümde cevaplar merkezi olarak kaydedilmiyor. Sonuç paylaşma sistemi sonraki aşamada eklenecek.</p>
+      <div class="take-welcome">
+        🎄 Bakalım kaç doğru yapacaksın?
       </div>
+
+      <form id="answerForm">
+
+        <div id="takeQuestions"></div>
+
+        <div class="field participant-field">
+          <label for="participantName">👤 İsmini yaz</label>
+          <input
+            id="participantName"
+            maxlength="35"
+            placeholder="Adın burada görünecek"
+            required
+          >
+        </div>
+
+        <button class="primary-button submit-button" type="submit">
+          CEVAPLARIMI GÖNDER 🎁
+        </button>
+
+      </form>
+
+      <div id="thanksBox" class="share-box hidden">
+        <div class="success-icon">🏆</div>
+        <h2>Testi tamamladın!</h2>
+        <p>Katıldığın için teşekkürler. ❤️</p>
+      </div>
+
     </section>
 
+    <!-- HATA EKRANI -->
     <section id="errorScreen" class="screen panel hidden">
-      <h1 class="page-title">Bağlantı açılamadı 😕</h1>
-      <p class="intro">Bu test bağlantısı geçersiz veya eksik olabilir.</p>
-      <button class="primary-button" id="errorHome">Ana sayfaya dön</button>
+
+      <div class="error-decoration">☃️</div>
+
+      <h1 class="page-title">Bir sorun oluştu!</h1>
+
+      <p class="intro">
+        Bu test bağlantısı geçersiz veya bulunamıyor olabilir.
+      </p>
+
+      <button class="primary-button" id="errorHome">
+        Ana sayfaya dön
+      </button>
+
     </section>
+
   </main>
 
-  <footer>© 2026 KİM YAPARDI? · Sevgiyle hazırlandı ❤️</footer>
+  <footer>
+    <div class="footer-snow">❄️　☃️　❄️</div>
+    <p>© 2026 KİM YAPARDI?</p>
+    <span>Sevgiyle ve biraz karla hazırlandı ❤️</span>
+  </footer>
+
   <script src="script.js"></script>
+
 </body>
 </html>
