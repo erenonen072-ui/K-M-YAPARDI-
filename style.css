@@ -1,0 +1,194 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: white;
+  font-family: Poppins, sans-serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at center, #174b3b, transparent 60%),
+    linear-gradient(145deg, #061715, #0b2921, #071512);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 7%;
+  border-bottom: 1px solid #ffffff20;
+  position: relative;
+  z-index: 3;
+}
+
+.logo {
+  color: #f5d58c;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.label {
+  color: #f5d58c;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+main {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 70px 20px;
+}
+
+.hero {
+  text-align: center;
+  max-width: 750px;
+  animation: appear 1.2s ease;
+  z-index: 2;
+}
+
+.tag {
+  color: #f5d58c;
+  border: 1px solid #d8b76c66;
+  border-radius: 50px;
+  padding: 10px 20px;
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 12vw, 115px);
+  line-height: .98;
+  color: #fff3d1;
+  text-shadow: 0 0 35px #e5b54b55;
+}
+
+h1 span {
+  color: #e7bd69;
+}
+
+h2 {
+  margin-top: 28px;
+  font-size: clamp(16px, 3vw, 22px);
+}
+
+.hero p {
+  margin: 15px auto 30px;
+  max-width: 470px;
+  color: #c5d8cd;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+button {
+  border: 1px solid #ffe5a4;
+  border-radius: 14px;
+  padding: 19px 32px;
+  background: linear-gradient(135deg, #b92f35, #8c1829);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  animation: glow 2s infinite alternate;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-5px) scale(1.04);
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 38px;
+  color: #e8d6a8;
+  font-size: 12px;
+}
+
+.decoration {
+  position: absolute;
+  font-size: 65px;
+  animation: float 4s infinite ease-in-out;
+}
+
+.left {
+  left: 9%;
+  top: 25%;
+}
+
+.right {
+  right: 9%;
+  bottom: 25%;
+}
+
+.bottom {
+  position: absolute;
+  bottom: 20px;
+  color: #d6c48e;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #9db0a5;
+  font-size: 11px;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) translateX(50px) rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 8px 25px #b92f3540; }
+  to { box-shadow: 0 8px 40px #e9b95b80; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  header { padding: 20px 5%; }
+  .logo { font-size: 14px; }
+  .label { font-size: 9px; }
+  .decoration { font-size: 40px; }
+  .left { left: 3%; top: 12%; }
+  .right { right: 3%; bottom: 12%; }
+  .features { gap: 12px; }
+}
