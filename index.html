@@ -2,50 +2,110 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KİM YAPARDI? 🎄</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071715">
+  <title>KİM YAPARDI? 🎄</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="snow"></div>
 
-<div id="snow"></div>
+  <header>
+    <a class="logo" href="#" id="homeButton">🎄 KİM YAPARDI?</a>
+    <span class="header-label">✨ YILBAŞI ÖZEL ✨</span>
+  </header>
 
-<header>
-  <div class="logo">🎄 KİM YAPARDI?</div>
-  <div class="label">✨ YILBAŞI ÖZEL ✨</div>
-</header>
+  <main>
+    <section id="homeScreen" class="screen hero">
+      <div class="decoration left">🎁</div>
+      <div class="decoration right">🔔</div>
 
-<main>
-  <div class="decoration left">🎁</div>
-  <div class="decoration right">🔔</div>
+      <div class="tag">❄️ YENİ YIL, YENİ EĞLENCE ❄️</div>
+      <h1>KİM<br><span>YAPARDI?</span></h1>
+      <h2>Arkadaşların seni gerçekten ne kadar tanıyor?</h2>
+      <p>Kendi testini hazırla, arkadaşlarına gönder. Bakalım seni en iyi kim tanıyor!</p>
 
-  <section class="hero">
-    <div class="tag">❄️ YENİ YIL, YENİ EĞLENCE ❄️</div>
+      <button class="primary-button" id="createButton">
+        🎁 TESTİNİ OLUŞTUR ✨
+      </button>
 
-    <h1>KİM<br><span>YAPARDI?</span></h1>
+      <div class="features">
+        <span>❄️ Ücretsiz</span>
+        <span>🎄 Eğlenceli</span>
+        <span>💌 Paylaşılabilir</span>
+      </div>
+    </section>
 
-    <h2>Arkadaşların seni gerçekten ne kadar tanıyor?</h2>
+    <section id="createScreen" class="screen panel hidden">
+      <button class="back-button" id="backHome">← Ana sayfaya dön</button>
+      <div class="tag">🎄 KENDİ TESTİNİ HAZIRLA 🎄</div>
+      <h1 class="page-title">Testini oluştur ✨</h1>
+      <p class="intro">Sorularını yaz, doğru cevapları seç ve arkadaşlarına gönder!</p>
 
-    <p>
-      Kendi testini hazırla, arkadaşlarına gönder.
-      Bakalım seni en iyi kim tanıyor!
-    </p>
+      <form id="quizForm">
+        <div class="field">
+          <label for="creatorName">Senin adın</label>
+          <input id="creatorName" name="creatorName" maxlength="35"
+                 placeholder="Örn. Eren" required>
+        </div>
 
-    <button id="createButton">🎁 TESTİNİ OLUŞTUR ✨</button>
+        <div class="field">
+          <label for="quizTitle">Testinin başlığı</label>
+          <input id="quizTitle" name="quizTitle" maxlength="60"
+                 placeholder="Örn. Eren'i ne kadar tanıyorsun?" required>
+        </div>
 
-    <div class="features">
-      <span>❄️ Ücretsiz</span>
-      <span>🎄 Eğlenceli</span>
-      <span>💌 Paylaşılabilir</span>
-    </div>
-  </section>
+        <div id="questions"></div>
 
-  <div class="bottom">⭐ Arkadaşlığın eğlenceli hali ⭐</div>
-</main>
+        <button class="primary-button submit-button" type="submit">
+          🎁 TESTİMİ OLUŞTUR
+        </button>
+      </form>
 
-<footer>© 2026 KİM YAPARDI? · Sevgiyle hazırlandı ❤️</footer>
+      <div id="shareBox" class="share-box hidden">
+        <h2>🎉 Testin hazır!</h2>
+        <p>Bu bağlantıyı arkadaşlarına gönder:</p>
+        <div class="share-row">
+          <input id="shareLink" readonly>
+          <button type="button" id="copyButton" class="copy-button">Kopyala</button>
+        </div>
+        <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+        <p class="small-note">Bağlantıyı açan arkadaşların test sorularını görebilir ve cevaplayabilir.</p>
+      </div>
+    </section>
 
-<script src="script.js"></script>
+    <section id="takeScreen" class="screen panel hidden">
+      <div class="tag">❄️ ARKADAŞLIK TESTİ ❄️</div>
+      <h1 class="page-title" id="takeTitle">Test</h1>
+      <p class="intro" id="takeCreator"></p>
+
+      <form id="answerForm">
+        <div id="takeQuestions"></div>
+        <div class="field">
+          <label for="participantName">Senin adın</label>
+          <input id="participantName" maxlength="35"
+                 placeholder="Adını yaz" required>
+        </div>
+        <button class="primary-button submit-button" type="submit">
+          CEVAPLARIMI TAMAMLA 🎄
+        </button>
+      </form>
+      <div id="thanksBox" class="share-box hidden">
+        <h2>🎉 Testi tamamladın!</h2>
+        <p>Katıldığın için teşekkürler. ❤️</p>
+        <p class="small-note">Bu ilk sürümde cevaplar merkezi olarak kaydedilmiyor. Sonuç paylaşma sistemi sonraki aşamada eklenecek.</p>
+      </div>
+    </section>
+
+    <section id="errorScreen" class="screen panel hidden">
+      <h1 class="page-title">Bağlantı açılamadı 😕</h1>
+      <p class="intro">Bu test bağlantısı geçersiz veya eksik olabilir.</p>
+      <button class="primary-button" id="errorHome">Ana sayfaya dön</button>
+    </section>
+  </main>
+
+  <footer>© 2026 KİM YAPARDI? · Sevgiyle hazırlandı ❤️</footer>
+  <script src="script.js"></script>
 </body>
 </html>
